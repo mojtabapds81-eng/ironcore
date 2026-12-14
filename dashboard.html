@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطتي</title>
+<style>
+body{background:#070B14;color:white;font-family:Segoe UI;padding:15px}
+.card{background:#0D1524;padding:15px;border-radius:12px;margin-bottom:12px}
+.expired{background:#FF5268;padding:15px;border-radius:12px;text-align:center;font-weight:bold}
+.active{background:#1687FF;padding:12px;border-radius:10px;text-align:center}
+.notif{background:#192B46;padding:10px;border-radius:8px;margin:5px 0;font-size:13px}
+a{color:#1687FF;text-decoration:none;font-weight:bold}
+</style></head>
+<body>
+<h2>اهلا بيك {{player['name']}} 💪</h2>
+<div class="card">
+<h3>📦 كورسك: {{course['name'] if course else 'ما عندك كورس'}}</h3>
+<p>السعر: {{course['price'] if course else '-'}} | ينتهي: {{player['subscription_end'][:10]}}</p>
+</div>
+{% if is_expired %}
+<div class="expired">
+⛔ انتهى اشتراكك يا {{player['name']}}<br>
+جدد اشتراكك حتى تكمل تدريبك<br>
+<a href="https://wa.me/9647700000000?text=اريد اجدد اشتراكي" style="color:white">📩 راسل المدرب للتجديد</a>
+</div>
+{% else %}
+<div class="active">✅ باقيلك {{days_left}} يوم من اشتراكك</div>
+{% endif %}
+{% if notifs %}
+<div class="card">
+<h3>🔔 اشعاراتك</h3>
+{% for n in notifs %}
+<div class="notif">• {{n['message']}} <br><small>{{n['created_at'][:16]}}</small></div>
+{% endfor %}
+</div>
+{% endif %}
+{% if not is_expired %}
+{% for day, exs in days.items() %}
+{% if exs %}
+<div class="card">
+<h3>اليوم {{day}}</h3>
+{% for e in exs %}
+<p>• {{e.name}} {% if e.video %} <a href="{{e.video}}" target="_blank">🎥 شاهد</a> {% endif %}</p>
+{% endfor %}
+</div>
+{% endif %}
+{% endfor %}
+{% endif %}
+<a href="/logout">تسجيل خروج</a>
+</body>
+</html>
